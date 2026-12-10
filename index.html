@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бібліотека</title>
+    <link rel="stylesheet" href="./style/header.css">
+    <link rel="stylesheet" href="./style/footer.css">
+    <link rel="stylesheet" href="./style/index.css">
+</head>
+<body>
+     <header class="header" id="header">
+        <div class="container header-inner">
+            <!-- Авторський деталізований SVG-логотип: Казковий замок та зелений ліс у смарагдово-бурштиновій гамі -->
+            <a href="#home" class="logo-link" aria-label="На головну">
+    <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="64" height="64" rx="18" fill="#EFE4D6"/>
+                    <!-- Тепле золотисте сонце та зірочка -->
+                    <circle cx="48" cy="15" r="5.5" fill="#D9822B"/>
+                    <path d="M16 12L17.1 14.5L19.6 15.6L17.1 16.7L16 19.2L14.9 16.7L12.4 15.6L14.9 14.5L16 12Z" fill="#C85A32"/>
+
+                    <!-- Центральна вежа замку зі шпилем та прапорцем -->
+                    <path d="M32 9L38 18H26L32 9Z" fill="#C85A32"/>
+                    <path d="M32 9V6L37 7.5L32 9Z" fill="#D9822B"/>
+                    <rect x="27" y="18" width="10" height="28" fill="#7D5130"/>
+                    <!-- Віконце центральної вежі -->
+                    <path d="M30 24C30 22.9 30.9 22 32 22C33.1 22 34 22.9 34 24V28H30V24Z" fill="#FCEFD9"/>
+
+                    <!-- Бічні вежі замку із зубцями -->
+                    <rect x="19" y="25" width="8" height="21" fill="#5C3A21"/>
+                    <path d="M19 25V22H21V24H22.5V22H24V24H25.5V22H27V25H19Z" fill="#5C3A21"/>
+                    <rect x="22" y="29" width="2.2" height="4.5" rx="1" fill="#FCEFD9"/>
+
+                    <rect x="37" y="25" width="8" height="21" fill="#5C3A21"/>
+                    <path d="M37 25V22H38.5V24H40V22H41.5V24H43V22H45V25H37Z" fill="#5C3A21"/>
+                    <rect x="39.8" y="29" width="2.2" height="4.5" rx="1" fill="#FCEFD9"/>
+
+                    <!-- Арковий вхід (брама замку) -->
+                    <path d="M28.5 46V38C28.5 36.1 30.1 34.5 32 34.5C33.9 34.5 35.5 36.1 35.5 38V46H28.5Z" fill="#3B2313"/>
+
+                    <!-- Ліс навколо замку (ліва та права сторона) -->
+                    <!-- Ліва ялинка та листяне дерево -->
+                    <path d="M9 46L15 31L21 46H9Z" fill="#8C5A32"/>
+                    <path d="M11 37L15 26L19 37H11Z" fill="#A66E3E"/>
+                    <circle cx="10" cy="40" r="4.5" fill="#D9822B"/>
+                    <rect x="9.2" y="42" width="1.6" height="4" fill="#3B2313"/>
+
+                    <!-- Права ялинка та листяне дерево -->
+                    <path d="M43 46L49 31L55 46H43Z" fill="#8C5A32"/>
+                    <path d="M45 37L49 26L53 37H45Z" fill="#A66E3E"/>
+                    <circle cx="54" cy="40" r="4.5" fill="#D9822B"/>
+                    <rect x="53.2" y="42" width="1.6" height="4" fill="#3B2313"/>
+
+                    <!-- Пагорб / основа -->
+                    <path d="M8 46C16 44 48 44 56 46V51C48 49 16 49 8 51V46Z" fill="#3B2313"/>
+                </svg>
+                <div> 
+            </a>  <div class="header-actions">
+
+                <button type="button" class="burger-btn" id="burgerBtn" aria-label="Відкрити меню" aria-expanded="false">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <line x1="4" y1="7" x2="20" y2="7"/>
+                        <line x1="4" y1="12" x2="20" y2="12"/>
+                        <line x1="4" y1="17" x2="20" y2="17"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="nav-search">
+             <nav class="nav-menu" id="navMenu" aria-label="Головна навігація">
+                <a href="#home" class="nav-link active">Головна</a>
+                <a href="#news" class="nav-link">Новини</a>
+                <a href="#about" class="nav-link">Про нас</a>
+                <a href="#readers" class="nav-link">Читачам</a>
+            </nav>
+
+         
+<div class="search-box">
+  <form id="siteSearchForm" autocomplete="off">
+    <input 
+      type="text" 
+      id="siteSearchInput" 
+      placeholder="Пошук розділу, книги чи новини..." 
+      aria-label="Пошук по сайту"
+    >
+    <button type="submit" class="search">Знайти</button>
+  </form>
+  <ul id="searchDropdown" class="search-dropdown"></ul>
+</div>
+        </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. СЕКЦІЯ «ГОЛОВНА» (HERO) -->
+    <section id="home" class="hero">
+  <div class="container">
+    
+    <!-- Верхня частина: зліва текст і кнопки, справа фото -->
+    <div class="hero-main">
+      
+      <!-- Ліва колонка: усі елементи йдуть по порядку зверху вниз -->
+      <div class="hero-content">
+        <div class="hero-badge">
+          🏰 Головна дитяча книгозбірня Прикарпаття
+        </div>
+
+        <h1>
+          Івано-Франківська <span class="accent-text">обласна бібліотека</span> для дітей
+        </h1>
+
+        <p class="hero-description">
+          Затишний книжковий замок серед карпатського натхнення, де кожна сторінка 
+          відкриває двері у світ пригод, творчих відкриттів та вірних друзів.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#readers" class="btn btn-primary js-scroll-btn">📚 Обрати книгу</a>
+          <a href="#news" class="btn btn-outline js-scroll-btn">✨ Останні новини</a>
+        </div>
+      </div>
+
+      <!-- Права колонка: фото бібліотеки -->
+      <div class="hero-photo">
+        <img src="./img/library.jpg" alt="Івано-Франківська обласна бібліотека для дітей">
+      </div>
+
+    </div>
+
+    <!-- Нижня частина: залишається без змін -->
+    <div class="hero-features">
+      <div class="feature-item">
+        <span>🎫</span> Безкоштовний абонемент
+      </div>
+      <div class="feature-item">
+        <span>🎨</span> Творчі студії щотижня
+      </div>
+      <div class="feature-item">
+        <span>🧸</span> Інтерактивні зали
+      </div>
+    </div>
+
+  </div>
+</section>
+ 
+        <!-- 2. СЕКЦІЯ «НОВИНИ» -->
+<div class="news-section" id="news">
+           <h2 class="news-section__heading">Новини та події бібліотеки</h2>
+
+    <div class="news-grid">
+      
+      <!-- Картка 1 -->
+      <article class="news-card">
+  <div class="news-card__img-wrap">
+    <img src="./img/books.jpg" alt="Нові книги на полицях бібліотеки" class="news-card__img">
+  </div>
+  <div class="news-card__body">
+    <div class="news-card__meta">Фонди • <time datetime="2026-12-03">3 грудня 2026</time></div>
+    <h3 class="news-card__title">Надходження сучасної української прози</h3>
+    <p class="news-card__text">До читальної зали надійшло понад 80 нових видань українських авторів...</p>
+    
+    <!-- Повний текст для модального вікна (на сторінці прихований) -->
+    <div class="news-card__full" hidden>
+      <p>До читальної зали Івано-Франківської обласної бібліотеки для дітей надійшло понад 80 нових видань сучасних українських письменників для молодших школярів та підлітків.</p>
+      <p>Серед новинок — пригодницькі повісті, фентезі, комікси та пізнавальні енциклопедії. Усі книги вже доступні для запису на абонементі щодня з 09:00 до 18:00.</p>
+    </div>
+
+    <a href="#" class="news-card__link">Читати далі →</a>
+  </div>
+</article>
+
+      <!-- Картка 2 -->
+      <article class="news-card">
+        <div class="news-card__img-wrap">
+          <img src="./img/children.jpg" alt="Учасники книжкового клубу під час обговорення" class="news-card__img">
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__meta">Клуб • <time datetime="2026-12-01">1 грудня 2026</time></div>
+          <h3 class="news-card__title">Зустріч читацького клубу цієї суботи</h3>
+          <p class="news-card__text">Запрошуємо на затишне обговорення класичної та сучасної фантастики за чашкою трав'яного чаю. Вхід вільний для всіх охочих.</p>
+          <div class="news-card__full" hidden>
+      <p>До читальної зали Івано-Франківської обласної бібліотеки для дітей надійшло понад 80 нових видань сучасних українських письменників для молодших школярів та підлітків.</p>
+      <p>Серед новинок — пригодницькі повісті, фентезі, комікси та пізнавальні енциклопедії. Усі книги вже доступні для запису на абонементі щодня з 09:00 до 18:00.</p>
+    </div>
+          <a href="#" class="news-card__link">Читати далі →</a>
+        </div>
+      </article>
+
+      <!-- Картка 3 -->
+      <article class="news-card">
+        <div class="news-card__img-wrap">
+          <img src="./img/masterclass.jpg" alt="Дитячий творчий майстер-клас" class="news-card__img">
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__meta">Дітям • <time datetime="2026-11-28">28 листопада 2026</time></div>
+          <h3 class="news-card__title">Майстер-клас зі створення книжкових закладок</h3>
+          <p class="news-card__text">У дитячому відділі відбудеться творче заняття для школярів. Усі необхідні матеріали надає бібліотека.</p>
+          <div class="news-card__full" hidden>
+      <p>До читальної зали Івано-Франківської обласної бібліотеки для дітей надійшло понад 80 нових видань сучасних українських письменників для молодших школярів та підлітків.</p>
+      <p>Серед новинок — пригодницькі повісті, фентезі, комікси та пізнавальні енциклопедії. Усі книги вже доступні для запису на абонементі щодня з 09:00 до 18:00.</p>
+    </div>
+          <a href="#" class="news-card__link">Читати далі →</a>
+        </div>
+      </article>
+
+      <!-- Картка 4 -->
+      <article class="news-card">
+        <div class="news-card__img-wrap">
+          <img src="./img/it.jpg" alt="Оцифровані стародруки на екрані" class="news-card__img">
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__meta">Проєкти • <time datetime="2026-11-25">25 листопада 2026</time></div>
+          <h3 class="news-card__title">Відкрито доступ до цифрового архіву преси</h3>
+          <p class="news-card__text">Відтепер рідкісні краєзнавчі газети початку ХХ століття можна переглядати онлайн безпосередньо з комп'ютерів бібліотеки.</p>
+          <div class="news-card__full" hidden>
+      <p>До читальної зали Івано-Франківської обласної бібліотеки для дітей надійшло понад 80 нових видань сучасних українських письменників для молодших школярів та підлітків.</p>
+      <p>Серед новинок — пригодницькі повісті, фентезі, комікси та пізнавальні енциклопедії. Усі книги вже доступні для запису на абонементі щодня з 09:00 до 18:00.</p>
+    </div>
+          <a href="#" class="news-card__link">Читати далі →</a>
+        </div>
+      </article>
+        </div>
+        <!-- Модальне вікно для новин -->
+<div class="news-modal" id="newsModal" aria-hidden="true">
+  <div class="news-modal__backdrop" data-close-modal></div>
+  <div class="news-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+    <button type="button" class="news-modal__close" id="newsModalClose" aria-label="Закрити">&times;</button>
+    <img src="" alt="" class="news-modal__img" id="newsModalImg">
+    <div class="news-modal__content">
+      <div class="news-modal__meta" id="newsModalMeta"></div>
+      <h3 class="news-modal__title" id="newsModalTitle"></h3>
+      <div class="news-modal__text" id="newsModalText"></div>
+    </div>
+  </div>
+</div>
+        <!-- 3. СЕКЦІЯ «ПРО НАС» -->
+        <div id="about">
+            <div class="container about-wrapper">
+                <div class="about-text-block">
+                    <span class="section-tag">Про бібліотеку</span>
+                    <h2>Сучасний простір для юних читачів Івано-Франківська</h2>
+                    <p class="about-paragraph">
+                        Івано-Франківська обласна бібліотека для дітей — це відкритий, дружній та безпечний культурний простір у самому серці міста, де діти пізнають світ через гру, творчість і живе спілкування.
+                    </p>
+                    <p class="about-paragraph">
+                        Ми поєднуємо найкращі українські та світові видання із сучасними інтерактивними форматами: проводимо сімейні читання, творчі майстер-класи, ігротеки та зустрічі з дитячими письменниками.
+                    </p>
+                    <div class="about-quote">
+                        «Наша головна мрія — щоб кожна дитина закохалася в читання з першої сторінки і відчувала себе у бібліотеці як у казковому замку!»
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: var(--emerald-light); color: var(--emerald);">
+                            📚
+                        </div>
+                        <div class="stat-number">Понад 100 000 книг</div>
+                        <div class="stat-label">Унікальний книжковий фонд</div>
+                        <div class="stat-sub">Від яскравих віммельбухів для малечі до захопливого фентезі для підлітків</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: var(--amber-light); color: #B45309;">
+                            🎨
+                        </div>
+                        <div class="stat-number"><bdi>12 творчих студій</bdi></div>
+                        <div class="stat-label">Гуртки та майстер-класи</div>
+                        <div class="stat-sub">Малювання, ляльковий театр, англійський клуб та казкотерапія</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: var(--coral-light); color: #C24127;">
+                            🎫
+                        </div>
+                        <div class="stat-number">Безкоштовний читацький квиток</div>
+                        <div class="stat-label">Доступно для кожної родини</div>
+                        <div class="stat-sub">Швидке оформлення абонементу всього за кілька хвилин</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: var(--sky-light); color: #1D4ED8;">
+                            🛋️
+                        </div>
+                        <div class="stat-number">Сучасний інтерактивний простір</div>
+                        <div class="stat-label">Комфортні зони відпочинку</div>
+                        <div class="stat-sub">М'які пуфи, настільні ігри, вільний Wi-Fi та затишні читальні зали</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. СЕКЦІЯ «ЧИТАЧАМ» (КАТАЛОГ КНИЖОК) -->
+       <div class="books-section" id="readers">
+        <div class="books-grid">
+    <h2 class="books-section__heading">Нові надходження до бібліотеки</h2>
+
+        <!-- Книга 1 -->
+         <article class="book-card">
+        <div class="book-card__cover-wrap">
+          <img src="./img/what.webp" alt="Обкладинка книги «Я бачу, вас цікавить пітьма»" class="book-card__cover">
+        </div>
+        <div class="book-card__body">
+            <span class="book-card__genre">7-10 років</span>
+          <h3 class="book-card__title">Що?Куди?Навіщо?</h3>
+          <p class="book-card__author">Сашко Дерманський</p>
+        </div>
+      </article>
+
+      <!-- Книга 2 -->
+      <article class="book-card">
+        <div class="book-card__cover-wrap">
+          <img src="./img/lesevi_istorii_0.png" alt="Обкладинка книги «Інтернат»" class="book-card__cover">
+        </div>
+        <div class="book-card__body">
+            <span class="book-card__genre">7 -10 років</span>
+          <h3 class="book-card__title">Лесеві історії</h3>
+          <p class="book-card__author">Юля Смаль</p>
+        </div>
+      </article>
+
+      <!-- Книга 3 -->
+      <article class="book-card">
+        <div class="book-card__cover-wrap">
+          <img src="./img/patron.jpg" alt="Обкладинка книги «Фелікс Австрія»" class="book-card__cover">
+        </div>
+        <div class="book-card__body">
+            <span class="book-card__genre">3-6 років</span>
+          <h3 class="book-card__title">Пес Патрон та Шкарпетковий монстр</h3>
+          <p class="book-card__author">Юліта Ран</p>
+        </div>
+      </article>
+
+      <!-- Книга 4 -->
+      <article class="book-card">
+        <div class="book-card__cover-wrap">
+          <img src="./img/tuptul.png" alt="Обкладинка книги «Нові Темні Віки. Колонія»" class="book-card__cover">
+        </div>
+        <div class="book-card__body">
+            <span class="book-card__genre">11-15 років</span>
+          <h3 class="book-card__title">Туптул</h3>
+          <p class="book-card__author">Анья Дамірон</p>
+        </div>
+      </article>
+
+      <!-- Книга 5 -->
+      <article class="book-card">
+        <div class="book-card__cover-wrap">
+          <img src="./img/ukraine.webp" alt="Обкладинка книги «Записки українського самашедшого»" class="book-card__cover">
+        </div>
+        <div class="book-card__body">
+            <span class="book-card__genre">11-15 років</span>
+          <h3 class="book-card__title">Україна</h3>
+          <p class="book-card__author">Green Pengurin</p>
+        </div>
+      </article>
+
+      <!-- Книга 6 -->
+      <article class="book-card">
+        <div class="book-card__cover-wrap">
+          <img src="./img/Lola-shukaye-podrugu.jpg" alt="Обкладинка книги «Музей покинутих секретів»" class="book-card__cover">
+        </div>
+        <div class="book-card__body">
+          <span class="book-card__genre">3-6 років</span>
+          <h3 class="book-card__title">Лола шукає подругу</h3>
+          <p class="book-card__author">Ізабель Абеді</p>
+        </div>
+      </article>
+
+      <!-- Книга 7 -->
+      
+      <article class="book-card">
+        <div class="book-card__cover-wrap">
+          <img src="./img/bodio.webp" alt="Обкладинка книги «Тигролови»" class="book-card__cover">
+        </div>
+        <div class="book-card__body">
+          <span class="book-card__genre">7-10 років</span>
+          <h3 class="book-card__title">Марта Галевська-Кустра</h3>
+          <p class="book-card__author">Бодьо прибирає</p>
+        </div>
+      </article>
+
+      <!-- Книга 8 -->
+      <article class="book-card">
+        <div class="book-card__cover-wrap">
+          <img src="./img/huziroslunu.jpg" alt="Обкладинка книги «451° за Фаренгейтом»" class="book-card__cover">
+        </div>
+        <div class="book-card__body">
+          <span class="book-card__genre">11-15 років</span>
+          <h3 class="book-card__title">Хто такі хижі рослини?</h3>
+          <p class="book-card__author">Олексій Коваленко</p>
+        </div>
+      </article>
+</div>
+   
+</div>
+
+                <!-- Панель фільтрів за віком та живого пошуку -->
+      
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. ПІДВАЛ САЙТУ (НАСИЧЕНИЙ ТЕМНО-СМАРАГДОВИЙ ФУТЕР #14523C) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo-wrap">
+                        <!-- Оновлений SVG-логотип із лісом і замком у футері -->
+                        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="64" height="64" rx="18" fill="#EFE4D6"/>
+                    <!-- Тепле золотисте сонце та зірочка -->
+                    <circle cx="48" cy="15" r="5.5" fill="#D9822B"/>
+                    <path d="M16 12L17.1 14.5L19.6 15.6L17.1 16.7L16 19.2L14.9 16.7L12.4 15.6L14.9 14.5L16 12Z" fill="#C85A32"/>
+
+                    <!-- Центральна вежа замку зі шпилем та прапорцем -->
+                    <path d="M32 9L38 18H26L32 9Z" fill="#C85A32"/>
+                    <path d="M32 9V6L37 7.5L32 9Z" fill="#D9822B"/>
+                    <rect x="27" y="18" width="10" height="28" fill="#7D5130"/>
+                    <!-- Віконце центральної вежі -->
+                    <path d="M30 24C30 22.9 30.9 22 32 22C33.1 22 34 22.9 34 24V28H30V24Z" fill="#FCEFD9"/>
+
+                    <!-- Бічні вежі замку із зубцями -->
+                    <rect x="19" y="25" width="8" height="21" fill="#5C3A21"/>
+                    <path d="M19 25V22H21V24H22.5V22H24V24H25.5V22H27V25H19Z" fill="#5C3A21"/>
+                    <rect x="22" y="29" width="2.2" height="4.5" rx="1" fill="#FCEFD9"/>
+
+                    <rect x="37" y="25" width="8" height="21" fill="#5C3A21"/>
+                    <path d="M37 25V22H38.5V24H40V22H41.5V24H43V22H45V25H37Z" fill="#5C3A21"/>
+                    <rect x="39.8" y="29" width="2.2" height="4.5" rx="1" fill="#FCEFD9"/>
+
+                    <!-- Арковий вхід (брама замку) -->
+                    <path d="M28.5 46V38C28.5 36.1 30.1 34.5 32 34.5C33.9 34.5 35.5 36.1 35.5 38V46H28.5Z" fill="#3B2313"/>
+
+                    <!-- Ліс навколо замку (ліва та права сторона) -->
+                    <!-- Ліва ялинка та листяне дерево -->
+                    <path d="M9 46L15 31L21 46H9Z" fill="#8C5A32"/>
+                    <path d="M11 37L15 26L19 37H11Z" fill="#A66E3E"/>
+                    <circle cx="10" cy="40" r="4.5" fill="#D9822B"/>
+                    <rect x="9.2" y="42" width="1.6" height="4" fill="#3B2313"/>
+
+                    <!-- Права ялинка та листяне дерево -->
+                    <path d="M43 46L49 31L55 46H43Z" fill="#8C5A32"/>
+                    <path d="M45 37L49 26L53 37H45Z" fill="#A66E3E"/>
+                    <circle cx="54" cy="40" r="4.5" fill="#D9822B"/>
+                    <rect x="53.2" y="42" width="1.6" height="4" fill="#3B2313"/>
+
+                    <!-- Пагорб / основа -->
+                    <path d="M8 46C16 44 48 44 56 46V51C48 49 16 49 8 51V46Z" fill="#3B2313"/>
+                </svg>
+                        <div class="footer-brand-title">Івано-Франківська обласна бібліотека для дітей</div>
+                    </div>
+                    <p class="footer-text">
+                        Місце теплих зустрічей, творчого натхнення та щирої любові до українського слова. Чекаємо на юних читачів та їхніх батьків у гості!
+                    </p>
+                </div>
+
+                <div>
+                    <div class="footer-heading">Розділи сайту</div>
+                    <ul class="footer-list">
+                        <li><a href="#home">→ Головна</a></li>
+                        <li><a href="#news">→ Новини</a></li>
+                        <li><a href="#about">→ Про нас</a></li>
+                        <li><a href="#readers">→ Читачам (Каталог книг)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-heading">Контакти та графік роботи</div>
+                    <ul class="footer-list">
+                        <li>
+                            <span>📍</span>
+                            <span>м. Івано-Франківськ, пл. Міцкевича, 2</span>
+                        </li>
+                        <li>
+                            <span>📞</span>
+                            <span>+38 (0342) 53-42-18</span>
+                        </li>
+                        <li>
+                            <span>🕒</span>
+                            <span>Пн – Пт: 09:00 – 18:00<br>Нд: 10:00 – 17:00 (Сб — вихідний)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Івано-Франківська обласна бібліотека для дітей. Усі права захищено.</span>
+                <span>Зроблено з ❤️ для юних читачів Прикарпаття</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/index.js"></script>
+</body>
+</html>

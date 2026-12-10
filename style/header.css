@@ -1,0 +1,195 @@
+.header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 253, 249, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(29, 111, 82, 0.12);
+            transition: var(--transition);
+            padding: 30px;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 84px;
+            gap: 16px;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 340px;
+        }
+
+        .logo-svg {
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            transition: transform 0.35s ease;
+        }
+
+        .logo-link:hover .logo-svg {
+            transform: rotate(-3deg) scale(1.05);
+        }
+
+        .logo-text {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 0.98rem;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+
+        .logo-subtext {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--emerald);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 2px;
+        }
+
+        /* Навігаційне меню */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        
+        }
+
+        .nav-link {
+            padding: 12px;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--emerald);
+            background-color: var(--emerald-light);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Мобільне бургер-меню */
+        .burger-btn {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background-color: var(--emerald-light);
+            color: var(--emerald);
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .burger-btn:hover {
+            background-color: var(--emerald);
+            color: var(--white);
+        }
+        section, .searchable-card {
+  scroll-margin-top: 90px;
+}
+
+
+.search-box {
+  position: relative;
+  margin-left: 170px;
+}
+.search-box button{
+    background-color: #c48a5a;
+    border-radius: 13px;
+    color: #ffffff;
+    width: 60px;
+    height: 30px;
+    
+}
+.search-box button:hover{
+background-color:#c48a5ad2;
+color: #64748b;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 280px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  display: none;
+}
+
+.search-dropdown.active {
+  display: block;
+}
+
+.search-dropdown li {
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-dropdown li:hover {
+  background-color: #f3f8f5;
+}
+
+.search-dropdown li small {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e6f4ee;
+  color: #1d6f52;
+  white-space: nowrap;
+}
+
+.search-dropdown li.search-dropdown-empty {
+  color: #64748b;
+  font-size: 13px;
+  cursor: default;
+}
+
+/* Підсвічування знайдених слів на сторінці */
+mark.site-search-mark {
+  background-color: #fde68a;
+  color: #1e293b;
+  padding: 1px 4px;
+  border-radius: 4px;
+  scroll-margin-top: 100px;
+}
+
+mark.site-search-mark.active {
+  background-color: #f4a236;
+  color: #ffffff;
+}
+
+@keyframes highlightPulse {
+  0%   { box-shadow: 0 0 0 4px rgba(244, 162, 54, 0.75); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 162, 54, 0); }
+}
+
+
